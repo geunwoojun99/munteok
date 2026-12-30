@@ -64,8 +64,12 @@ section{padding:84px 0}
 .flow p,.why{color:var(--soft)}
 .install{background:#e7eee9}
 .steps{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:18px;counter-reset:s}
-.steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr 330px;gap:20px;align-items:center;background:#fff;padding:26px;border-radius:14px}
-.steps li:before{content:counter(s);font-size:34px;font-weight:800;color:var(--leaf)}
+.steps>li{counter-increment:s;display:grid;grid-template-columns:52px 1fr 330px;gap:20px;align-items:center;background:#fff;padding:26px;border-radius:14px}
+.steps>li:before{content:counter(s);line-height:1.2;font-size:34px;font-weight:800;color:var(--leaf)}
+.steps>li.wide{grid-template-columns:52px minmax(0,600px);align-items:start}
+.sub{margin:14px 0;padding-left:1.3em;display:grid;gap:10px}
+.sub li::marker{font-weight:800;color:var(--leaf)}
+kbd{font:inherit;font-weight:700;background:#e7eee9;border:1px solid #c3d0c8;border-radius:6px;padding:1px 9px;white-space:nowrap}
 .steps h3{font-size:20px;margin-bottom:4px}
 .steps p{color:var(--soft)}
 .steps strong{color:var(--ink)}
@@ -90,7 +94,7 @@ code{font-size:13px;word-break:break-all}
  section{padding:60px 0}
  .flow{grid-template-columns:1fr}
  .flow div{padding-right:0}
- .steps li{grid-template-columns:34px 1fr;padding:20px;align-items:start}
+ .steps>li,.steps>li.wide{grid-template-columns:34px 1fr;padding:20px;align-items:start}
  .pic{grid-column:1/-1}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -143,9 +147,13 @@ code{font-size:13px;word-break:break-all}
 <section class="install" id="install"><div class="in">
  <h2 id="ih">설치는 1분이면 됩니다</h2>
  <ol class="steps">
-  <li><div><h3>파일을 받습니다</h3><p>브라우저가 "일반적으로 다운로드되지 않는 파일"이라고 하면, 받은 파일 옆의 <strong>⋯</strong>를 누르고 <strong>유지</strong>를 고르세요.</p></div>
-   <div class="pic">Munteok.exe<br><span class="mark">⋯ → 유지</span></div></li>
-  <li><div><h3>받은 파일을 엽니다</h3><p>파란 창이 뜨면 <strong>추가 정보</strong>를 누른 다음 <strong>실행</strong>을 누르세요.</p></div>
+  <li class="wide"><div><h3>경고가 뜨면 파일을 남겨 둡니다</h3><p>브라우저 오른쪽 위에 "일반적으로 다운로드되지 않습니다"라는 경고가 뜹니다. Edge에서는 이렇게 하세요.</p>
+   <ol class="sub">
+    <li>경고에 마우스를 올리고 <kbd>⋯</kbd> 를 누른 다음 <kbd>유지</kbd></li>
+    <li>창이 하나 더 뜨면 <kbd>삭제</kbd> 옆의 <kbd>⌄</kbd> 를 누르고 <kbd>그래도 계속</kbd></li>
+    <li>받은 파일 아래의 <kbd>파일 열기</kbd></li>
+   </ol><p>다른 브라우저는 문구가 조금 다를 수 있습니다. 삭제하지 않고 남겨 두는 쪽을 고르면 됩니다.</p></div></li>
+  <li><div><h3>파란 창이 뜨면 실행을 고릅니다</h3><p><strong>추가 정보</strong>를 누른 다음 <strong>실행</strong>을 누르세요. 이 창은 뜨지 않을 수도 있습니다.</p></div>
    <div class="pic win"><b>Windows의 PC 보호</b>인식할 수 없는 앱의 시작을 차단했습니다.<br><u class="mark">추가 정보</u></div></li>
   <li><div><h3>게임을 하나 고릅니다</h3><p>안내 창이 열리면 평소 켜던 게임을 켜 보세요. 목록에 나타나면 고르면 끝입니다.</p></div>
    <div class="pic"><b>어디 앞에 문턱을 놓을까요?</b><br><span class="mark">늘 켜던 게임</span></div></li>
